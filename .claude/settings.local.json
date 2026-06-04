@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/dev/**)",
+      "Bash(pip3 --version)",
+      "Bash(py --version)",
+      "Bash(where python *)",
+      "Bash(where python3 *)",
+      "Bash(where py *)",
+      "Bash(python.exe --version)",
+      "Bash(py.exe --version)",
+      "Bash(\"C:/Users/fengz/AppData/Local/Microsoft/WindowsApps/python.exe\" --version)",
+      "Bash(echo \"exit=$?\")",
+      "Read(//c/Users/fengz/AppData/Local/Programs/Python/**)",
+      "Read(//c/Program Files/**)",
+      "Bash(C:/Users/fengz/AppData/Local/Programs/Python/Python314/python.exe --version)",
+      "Bash(/c/Windows/py.exe --version)",
+      "Bash(C:/Users/fengz/AppData/Local/Programs/Python/Python314/python.exe -m pip install --upgrade pip)",
+      "Bash(C:/Users/fengz/AppData/Local/Programs/Python/Python314/python.exe -m py_compile main.py main_window.py widgets.py dialogs.py acrylic.py store.py)",
+      "Bash(echo \"compile exit=$?\")",
+      "Bash(C:/Users/fengz/AppData/Local/Programs/Python/Python314/python.exe -c 'import store, acrylic; print\\('\\\\''core import OK'\\\\''\\)')",
+      "Bash(C:/Users/fengz/AppData/Local/Programs/Python/Python314/python.exe main.py)",
+      "Bash(tasklist)",
+      "Bash(cd \"C:/projects/task-desktop\")",
+      "Bash(taskkill //F //IM python.exe)",
+      "Bash(/c/Users/fengz/AppData/Local/Programs/Python/Python314/python.exe -m py_compile main.py main_window.py widgets.py dialogs.py acrylic.py store.py)",
+      "Bash(/c/Users/fengz/AppData/Local/Programs/Python/Python314/python.exe main.py)",
+      "Bash(/c/Users/fengz/AppData/Local/Programs/Python/Python314/python.exe test_gui.py)",
+      "Bash(findstr python.exe)",
+      "Bash(\"C:\\\\Users\\\\fengz\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe\" -m py_compile main.py main_window.py widgets.py acrylic.py store.py dialogs.py)",
+      "Bash(\"C:\\\\Users\\\\fengz\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python314\\\\python.exe\" main.py)"
+    ]
+  }
+}
