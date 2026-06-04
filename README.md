@@ -15,7 +15,9 @@
 
 ## 数据存储
 
-所有数据存在软件目录下的 `data/tasks.json`，人类可读。
+所有数据存在用户文档目录下的 `Documents/TaskWidget/data/tasks.json`，人类可读。
+
+打包为 .exe 后数据路径不变，确保重装系统或迁移 exe 时数据不丢失。
 
 ## 运行（Windows）
 
@@ -35,29 +37,26 @@
 
 使用 PyInstaller 打包为单个可执行文件，无需安装 Python 环境即可分发使用。
 
-### 1. 安装 PyInstaller
+### 方法一：使用打包脚本（推荐）
 
-```
-pip install pyinstaller
-```
+双击运行 `build.bat`，脚本会自动：
+1. 检查 Python 和 PyInstaller 是否安装
+2. 清理旧的构建文件
+3. 打包生成 `dist\TaskWidget.exe`
 
-### 2. 执行打包
+### 方法二：手动打包
 
-在项目根目录运行：
+1. 安装 PyInstaller：
+   ```
+   pip install pyinstaller
+   ```
 
-```
-pyinstaller --noconfirm --onefile --windowed --name "TaskWidget" --icon=NONE --add-data "acrylic.py;." --add-data "widgets.py;." --add-data "dialogs.py;." --add-data "store.py;." --add-data "main_window.py;." main.py
-```
+2. 执行打包：
+   ```
+   pyinstaller --noconfirm --onefile --windowed --name "TaskWidget" --hidden-import "PySide6.QtCore" --hidden-import "PySide6.QtGui" --hidden-import "PySide6.QtWidgets" --hidden-import "store" --hidden-import "widgets" --hidden-import "dialogs" --hidden-import "main_window" --hidden-import "acrylic" main.py
+   ```
 
-关键参数说明：
-
-| 参数 | 作用 |
-|------|------|
-| `--onefile` | 打包为单个 .exe |
-| `--windowed` | 运行时不弹出控制台黑窗口 |
-| `--name` | 输出文件名 |
-
-### 3. 产物
+### 产物
 
 打包完成后，可执行文件位于：
 
@@ -65,9 +64,9 @@ pyinstaller --noconfirm --onefile --windowed --name "TaskWidget" --icon=NONE --a
 dist\TaskWidget.exe
 ```
 
-将 `dist\TaskWidget.exe` 拷贝到任意目录即可运行。数据文件 `data/tasks.json` 会在首次启动时自动创建在 .exe 同级目录下。
+将 `TaskWidget.exe` 拷贝到任意目录即可运行。数据文件会自动创建在 `Documents\TaskWidget\data\tasks.json`。
 
-### 4. 开机自启（可选）
+### 开机自启（可选）
 
 将 `TaskWidget.exe` 的快捷方式放入 Windows 启动目录：
 

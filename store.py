@@ -27,10 +27,10 @@ from typing import Optional
 
 PRIORITY_SCORE = {"high": 5, "mid": 3, "low": 1}
 
-# 软件目录下的 data/tasks.json
-_BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-_DATA_DIR = os.path.join(_BASE_DIR, "data")
-_DATA_FILE = os.path.join(_DATA_DIR, "tasks.json")
+# 用户文档目录下的 TaskWidget/data/tasks.json
+from pathlib import Path
+_DATA_DIR = Path.home() / "Documents" / "TaskWidget" / "data"
+_DATA_FILE = _DATA_DIR / "tasks.json"
 
 
 def _now_iso() -> str:
@@ -71,7 +71,7 @@ class Store:
 
     # ---------- 持久化 ----------
     def load(self) -> None:
-        if not os.path.exists(_DATA_FILE):
+        if not _DATA_FILE.exists():
             self.active, self.done, self.trash = [], [], []
             return
         try:
@@ -87,19 +87,19 @@ class Store:
 
     def _backup_corrupt(self) -> None:
         try:
-            bak = _DATA_FILE + ".corrupt"
-            if os.path.exists(_DATA_FILE):
-                os.replace(_DATA_FILE, bak)
+            bak = str(_DATA_FILE) + ".corrupt"
+            if _DATA_FILE.exists():
+                _DATA_FILE.replace(bak)
         except OSError:
             pass
 
     def save(self) -> None:
-        os.makedirs(_DATA_DIR, exist_ok=True)
+        _DATA_DIR.mkdir(parents=True, exist_ok=True)
         data = {"active": self.active, "done": self.done, "trash": self.trash}
-        tmp = _DATA_FILE + ".tmp"
+        tmp = str(_DATA_FILE) + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
-        os.replace(tmp, _DATA_FILE)  # 原子替换，防写一半损坏
+        Path(tmp).replace(_DATA_FILE)  # 原子替换，防写一半损坏
 
     # ---------- 进行中任务的读取 ----------
     def active_sorted(self) -> list[dict]:

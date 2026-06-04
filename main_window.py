@@ -155,6 +155,7 @@ class MainWindow(QWidget):
         self.list_lay = QVBoxLayout(self.list_host)
         self.list_lay.setContentsMargins(4, 2, 4, 2)
         self.list_lay.setSpacing(2)
+        self.list_lay.addStretch(1)  # 底部 stretch，确保任务项顶部对齐
         self.scroll.setWidget(self.list_host)
         root.addWidget(self.scroll, 1)
 
@@ -251,18 +252,20 @@ class MainWindow(QWidget):
 
     # ---------- 任务流 ----------
     def refresh(self) -> None:
-        while self.list_lay.count() > 0:
+        # 清掉所有任务项，但保留最后的 stretch
+        while self.list_lay.count() > 1:
             item = self.list_lay.takeAt(0)
             w = item.widget()
             if w:
                 w.deleteLater()
+        # 在 stretch 之前插入新的任务项
         for task in self.store.active_sorted():
             row = TaskRow(task, self.list_host)
             row.completed.connect(self._on_complete)
             row.trashed.connect(self._on_trash)
             row.edited.connect(self._on_edit)
             row.priority_changed.connect(self._on_priority)
-            self.list_lay.addWidget(row)
+            self.list_lay.insertWidget(self.list_lay.count() - 1, row)
 
     def _on_add(self, text: str, priority: str) -> None:
         self.store.add(text, priority)
